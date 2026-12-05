@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8f6310">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Asistencia">
+<title>Asistencia de la banda</title>
+<link rel="apple-touch-icon" id="icono" href="">
+<link rel="manifest" id="manifiesto" href="">
+<style>
+:root{--bg:#f1f3f6;--sf:#fff;--tx:#1b2330;--mu:#5d6877;--bd:#d9dee6;--ac:#8f6310;--on:#fff;
+--P:#1f7a46;--T:#a96a0a;--L:#2563c9;--F:#c0392b;--Pb:#e3f4ea;--Tb:#fbefd9;--Lb:#e2ecfb;--Fb:#fbe4e1}
+@media(prefers-color-scheme:dark){:root{--bg:#11151b;--sf:#1b222b;--tx:#e8ebef;--mu:#9aa5b3;--bd:#2d3744;--ac:#e0a840;--on:#1b1405;
+--P:#4cc283;--T:#e8ac4a;--L:#6ea2f5;--F:#f27c6f;--Pb:#17352a;--Tb:#3a2d12;--Lb:#172a4a;--Fb:#40201c}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(70px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--bd);background:var(--sf);border-radius:10px;padding:0 14px;cursor:pointer}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
+button:disabled{opacity:.5}
+input,select,textarea{min-height:44px;width:100%;border:1px solid var(--bd);background:var(--sf);border-radius:10px;padding:8px 12px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:12px}
+#login{min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:14px}
+#login h1{font-size:1.7rem;margin:0}
+#pin{font-size:2rem;letter-spacing:.4em;text-align:center;min-height:64px}
+.msg{color:var(--F);min-height:1.4em;margin:0}
+.top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.top .nom{flex:1;min-width:0;font-weight:700;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top input[type=date]{width:auto;flex:0 0 auto}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+#cont{font-size:2rem;font-weight:800;line-height:1.1}
+.barra{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin:8px 0}
+.barra i{display:block;height:100%;width:0;background:var(--P);transition:width .25s}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:99px;padding:3px 10px;font-size:.85rem;font-weight:600;background:var(--bd)}
+.cP{background:var(--Pb);color:var(--P)}.cT{background:var(--Tb);color:var(--T)}
+.cL{background:var(--Lb);color:var(--L)}.cF{background:var(--Fb);color:var(--F)}
+.seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1}
+.seg button.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
+.fila{display:flex;gap:6px;margin-bottom:6px;align-items:stretch}
+.fila .tap{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:6px 14px}
+.fila .tap b{display:block;font-weight:600;overflow-wrap:anywhere}
+.fila .tap small{color:var(--mu)}
+.fila .mas{width:52px;font-size:1.3rem}
+.badge{border-radius:8px;padding:2px 8px;font-size:.85rem;font-weight:700;white-space:nowrap}
+.vacio{text-align:center;color:var(--mu);padding:24px 8px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:616px;margin:0 auto;background:#1b2330;color:#fff;
+border-radius:12px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:10px;justify-content:space-between;z-index:30}
+#toast.err{background:var(--F)}#toast button{background:transparent;color:#fff;border-color:#fff8;min-height:40px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:6px;z-index:20}
+nav button{flex:1;border:0;background:transparent;font-weight:600;color:var(--mu)}
+nav button.on{color:var(--ac);background:var(--bg)}
+#off{background:var(--F);color:#fff;text-align:center;padding:6px;font-weight:600}
+#menu{position:fixed;inset:0;background:#0007;z-index:40;display:flex;align-items:flex-end}
+.hoja{background:var(--sf);width:100%;max-width:640px;margin:0 auto;border-radius:16px 16px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.hoja h3{margin:0}.hoja small{color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:6px 4px;text-align:center;border-bottom:1px solid var(--bd)}
+th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}
+tr.bajo td{background:var(--Fb);color:var(--F);font-weight:600}
+details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.row{display:flex;gap:8px}.row button{flex:0 0 auto}
+h2{font-size:1.05rem;margin:4px 0 8px}
+</style>
+</head>
+<body>
+<div id="off" hidden>Sin conexión a internet</div>
+
+<!-- INGRESO -->
+<main id="login" class="wrap" hidden>
+  <h1>Asistencia de la banda</h1>
+  <p>Escribe tu PIN de 6 dígitos.</p>
+  <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="PIN">
+  <p id="loginMsg" class="msg" role="alert"></p>
+  <button id="entrar" class="pri">Entrar</button>
+</main>
+
+<!-- APP -->
+<div id="app" class="wrap" hidden>
+  <div class="top">
+    <div class="nom" id="banda"></div>
+    <button id="salir">Salir</button>
+  </div>
+
+  <section id="v-lista">
+    <div class="top">
+      <select id="sec" aria-label="Sección" hidden></select>
+      <div class="nom" id="secTxt"></div>
+      <input type="date" id="fecha" aria-label="Fecha">
+    </div>
+    <div class="card">
+      <div id="cont">0 / 0 presentes</div>
+      <div class="barra"><i id="bar"></i></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <input id="q" type="search" placeholder="Buscar por nombre" autocomplete="off" aria-label="Buscar">
+    <div class="seg">
+      <button id="fPend" class="on">Por marcar</button>
+      <button id="fTodos">Todos</button>
+      <button id="act">Actualizar</button>
+    </div>
+    <div id="estado" class="vacio" hidden><span id="estadoTxt"></span> <button id="reint" hidden>Reintentar</button></div>
+    <div id="lista"></div>
+    <button id="btnFalta" class="pri" hidden style="width:100%;background:var(--F);border-color:var(--F);color:#fff"></button>
+  </section>
+
+  <section id="v-est" hidden>
+    <h2 id="estTit"></h2>
+    <div class="card">
+      <label for="uno"><b>Agregar un estudiante</b></label>
+      <div class="row"><input id="uno" placeholder="Nombre, Curso" autocomplete="off"><button id="addUno" class="pri">Agregar</button></div>
+      <details>
+        <summary>Pegar lista completa</summary>
+        <textarea id="varios" rows="6" placeholder="Una línea por estudiante:&#10;Juan Pérez, 4to B&#10;Ana Rojas, 5to A"></textarea>
+        <button id="addVarios" class="pri" style="margin-top:8px;width:100%">Agregar lista</button>
+      </details>
+      <p id="addMsg" class="msg" role="status"></p>
+    </div>
+    <div id="estLista"></div>
+  </section>
+
+  <section id="v-res" hidden>
+    <h2 id="resTit"></h2>
+    <div id="resEstado" class="vacio" hidden></div>
+    <div id="resDia" class="card" hidden></div>
+    <div id="resHist" class="card" hidden></div>
+  </section>
+</div>
+
+<nav id="nav" hidden>
+  <button data-v="lista" class="on">Lista</button>
+  <button data-v="est">Estudiantes</button>
+  <button data-v="res">Resumen</button>
+</nav>
+<div id="menu" hidden><div class="hoja" id="mbox"></div></div>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ===== CONFIGURACIÓN: reemplaza esta URL por la de tu Aplicación web (termina en /exec) ===== */
+const API_URL = "https://script.google.com/macros/s/AKfycbzCT39nS4pB6KXhLb4-m3i06A4JT8lYpiopWytNCz08_HH36CIf9H-sMtN5A9vxNtt-/exec";
+/* ============================================================================================= */
+
+const TZ = "America/La_Paz";
+const NOM = { P: "Presente", T: "Tarde", L: "Licencia", F: "Falta" };
+const $ = id => document.getElementById(id);
+const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const hoy = () => new Date().toLocaleDateString("sv-SE", { timeZone: TZ });
+const ahora = () => new Date().toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+const store = {
+  get() { try { return localStorage.getItem("asist_token"); } catch (e) { return null; } },
+  set(v) { try { localStorage.setItem("asist_token", v); } catch (e) {} },
+  del() { try { localStorage.removeItem("asist_token"); } catch (e) {} }
+};
+function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+const S = { token: null, nombre: "", rol: "", secciones: [], minimo: 75, seccion: "", fecha: hoy(), est: [], filtro: "pend", q: "", vista: "lista" };
+let cola = Promise.resolve(), pend = 0, tToast, tFalta, confirmando = false;
+
+/* ---------- API ---------- */
+async function api(accion, datos) {
+  if (API_URL.indexOf("PEGAR_AQUI") >= 0) throw { mensaje: "Falta configurar API_URL en index.html." };
+  if (!navigator.onLine) throw { mensaje: "Sin conexión a internet." };
+  let r, j;
+  try {
+    r = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(Object.assign({ accion, token: S.token }, datos)),
+      credentials: "omit", redirect: "follow"
+    });
+    j = await r.json();
+  } catch (e) { throw { mensaje: "No se pudo conectar con el servidor. Revisa tu internet." }; }
+  if (!j || !j.ok) {
+    if (j && j.error === "SESION_INVALIDA") salir(j.mensaje);
+    throw j || { mensaje: "Respuesta no válida del servidor." };
+  }
+  return j.datos;
+}
+
+/* ---------- Avisos ---------- */
+function toast(msg, deshacer, esError) {
+  const t = $("toast");
+  t.textContent = ""; t.className = esError ? "err" : "";
+  t.append(el("span", "", msg));
+  if (deshacer) { const b = el("button", "", "Deshacer"); b.onclick = () => { t.hidden = true; deshacer(); }; t.append(b); }
+  t.hidden = false;
+  clearTimeout(tToast); tToast = setTimeout(() => { t.hidden = true; }, esError ? 6000 : 5000);
+}
+
+/* ---------- Sesión ---------- */
+function mostrarLogin(msg) {
+  $("app").hidden = true; $("nav").hidden = true; $("login").hidden = false;
+  $("loginMsg").textContent = msg || ""; $("pin").value = "";
+}
+function salir(msg) {
+  store.del(); S.token = null; S.est = [];
+  $("menu").hidden = true;
+  mostrarLogin(msg || "");
+}
+function iniciar(d) {
+  S.token = d.token; store.set(d.token);
+  S.nombre = d.nombre; S.rol = d.rol; S.secciones = d.secciones || []; S.minimo = d.minimo || 75;
+  S.seccion = S.secciones[0] || ""; S.fecha = hoy();
+  $("banda").textContent = d.banda + " · " + d.nombre;
+  const sel = $("sec"); sel.textContent = "";
+  S.secciones.forEach(s => { const o = el("option", "", s); o.value = s; sel.append(o); });
+  sel.hidden = S.secciones.length < 2; $("secTxt").hidden = !sel.hidden; $("secTxt").textContent = S.seccion || "Sin sección";
+  $("fecha").value = S.fecha;
+  $("login").hidden = true; $("app").hidden = false; $("nav").hidden = false;
+  ver("lista");
+}
+async function entrar() {
+  const pin = $("pin").value.trim();
+  if (!/^\d{6}$/.test(pin)) { $("loginMsg").textContent = "Escribe tu PIN de 6 dígitos."; return; }
+  $("entrar").disabled = true; $("loginMsg").textContent = "";
+  try { iniciar(await api("login", { pin })); }
+  catch (e) { $("loginMsg").textContent = e.mensaje || "No se pudo ingresar."; $("pin").value = ""; }
+  $("entrar").disabled = false;
+}
+
+/* ---------- Navegación ---------- */
+function ver(v) {
+  S.vista = v;
+  ["lista", "est", "res"].forEach(x => { $("v-" + x).hidden = x !== v; });
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  if (!S.seccion) { setEstado("Tu acceso no tiene una sección asignada. Habla con el director."); return; }
+  if (v === "lista") cargarLista(); else if (v === "est") renderEst(); else cargarRes();
+}
+
+/* ---------- PASAR LISTA ---------- */
+const byId = id => S.est.find(e => e.id === id);
+function setEstado(msg, reintentar) {
+  $("estado").hidden = !msg; $("estadoTxt").textContent = msg || ""; $("reint").hidden = !reintentar;
+}
+async function cargarLista(silencioso) {
+  const sec = S.seccion, f = S.fecha;
+  if (!silencioso) { S.est = []; $("lista").textContent = ""; setEstado("Cargando…"); }
+  try {
+    const d = await api("lista", { seccion: sec, fecha: f });
+    if (sec !== S.seccion || f !== S.fecha) return;
+    S.est = d.map(x => ({ id: x.id, nombre: x.nombre, curso: x.curso || "", estado: x.estado || "", hora: x.hora || "", reg: x.registradoPor || "" }));
+    setEstado(""); render();
+  } catch (e) {
+    if (silencioso) toast(e.mensaje || "No se pudo actualizar.", null, true);
+    else setEstado(e.mensaje || "Error al cargar la lista.", true);
+  }
+}
+function render() {
+  if (S.vista !== "lista") return;
+  const L = S.est, n = L.length, c = { P: 0, T: 0, L: 0, F: 0 };
+  L.forEach(e => { if (e.estado) c[e.estado]++; });
+  const pres = c.P + c.T, sin = n - c.P - c.T - c.L - c.F;
+  $("cont").textContent = pres + " / " + n + " presentes";
+  $("bar").style.width = (n ? pres / n * 100 : 0) + "%";
+  const ch = $("chips"); ch.textContent = "";
+  ["P", "T", "L", "F"].forEach(k => ch.append(el("span", "chip c" + k, NOM[k] + " " + c[k])));
+  ch.append(el("span", "chip", "Sin marcar " + sin));
+
+  const q = norm(S.q);
+  const items = L.filter(e => (S.filtro === "todos" || !e.estado) && (!q || norm(e.nombre).includes(q)));
+  const cont = $("lista"); cont.textContent = "";
+  items.forEach(e => {
+    const f = el("div", "fila");
+    const tap = el("button", "tap");
+    const izq = el("span"); izq.append(el("b", "", e.nombre));
+    if (e.curso) izq.append(el("small", "", e.curso));
+    tap.append(izq);
+    if (e.estado) { const b = el("span", "badge c" + e.estado, NOM[e.estado]); tap.append(b); }
+    tap.onclick = () => e.estado ? menu(e) : marcar([e.id], "P", e.nombre + ": Presente");
+    const mas = el("button", "mas", "⋯"); mas.setAttribute("aria-label", "Más opciones de " + e.nombre);
+    mas.onclick = () => menu(e);
+    f.append(tap, mas); cont.append(f);
+  });
+  if (!items.length && n) cont.append(el("div", "vacio", S.filtro === "pend" && !q && sin === 0 ? "¡Todos marcados!" : "Sin resultados."));
+  if (!n && $("estado").hidden) cont.append(el("div", "vacio", "No hay estudiantes en esta sección. Agrégalos en la pestaña Estudiantes."));
+  const bf = $("btnFalta");
+  bf.hidden = sin === 0;
+  if (!confirmando) bf.textContent = "Falta a los " + sin + " restantes";
+}
+
+function marcar(ids, estado, msg) {
+  const prev = ids.map(id => { const e = byId(id); return { id, estado: e.estado, hora: e.hora, reg: e.reg }; });
+  ids.forEach(id => { const e = byId(id); e.estado = estado; e.hora = estado ? ahora() : ""; e.reg = estado ? S.nombre : ""; });
+  render();
+  toast(msg, () => deshacer(prev));
+  enviar(ids, estado, prev);
+}
+function deshacer(prev) {
+  const g = {};
+  prev.forEach(p => { (g[p.estado] = g[p.estado] || []).push(p); });
+  Object.keys(g).forEach(est => {
+    const ps = g[est], ids = ps.map(p => p.id);
+    const antes = ids.map(id => { const e = byId(id); return e ? { id, estado: e.estado, hora: e.hora, reg: e.reg } : null; }).filter(Boolean);
+    ps.forEach(p => { const e = byId(p.id); if (e) { e.estado = p.estado; e.hora = p.hora; e.reg = p.reg; } });
+    enviar(ids, est, antes);
+  });
+  render();
+}
+function enviar(ids, estado, prev) {
+  const sec = S.seccion, f = S.fecha;
+  pend++;
+  cola = cola.then(async () => {
+    try {
+      const d = await api("marcar", { seccion: sec, fecha: f, ids, estado });
+      if (sec === S.seccion && f === S.fecha && estado) ids.forEach(id => { const e = byId(id); if (e && e.estado === estado) e.hora = d.hora || e.hora; });
+    } catch (e) {
+      if (sec === S.seccion && f === S.fecha) prev.forEach(p => { const x = byId(p.id); if (x) { x.estado = p.estado; x.hora = p.hora; x.reg = p.reg; } });
+      toast("No se guardó: " + (e.mensaje || "error"), null, true);
+    }
+    pend--; render();
+  });
+}
+
+function menu(e) {
+  const box = $("mbox"); box.textContent = "";
+  box.append(el("h3", "", e.nombre));
+  box.append(el("small", "", e.estado ? NOM[e.estado] + " a las " + (e.hora || "--:--") + (e.reg ? " · " + e.reg : "") : "Sin marcar"));
+  ["P", "T", "L", "F"].forEach(k => {
+    const b = el("button", "c" + k, NOM[k]); b.style.fontWeight = "700";
+    b.onclick = () => { $("menu").hidden = true; marcar([e.id], k, e.nombre + ": " + NOM[k]); };
+    box.append(b);
+  });
+  if (e.estado) { const b = el("button", "", "Quitar marca"); b.onclick = () => { $("menu").hidden = true; marcar([e.id], "", e.nombre + ": sin marca"); }; box.append(b); }
+  const c = el("button", "", "Cerrar"); c.onclick = () => { $("menu").hidden = true; }; box.append(c);
+  $("menu").hidden = false;
+}
+
+function faltaRestantes() {
+  const ids = S.est.filter(e => !e.estado).map(e => e.id);
+  if (!ids.length) return;
+  const bf = $("btnFalta");
+  if (!confirmando) {
+    confirmando = true; bf.textContent = "Toca otra vez para marcar Falta a " + ids.length;
+    clearTimeout(tFalta); tFalta = setTimeout(() => { confirmando = false; render(); }, 4000);
+    return;
+  }
+  clearTimeout(tFalta); confirmando = false;
+  marcar(ids, "F", "Falta a " + ids.length + " estudiantes");
+}
+
+/* ---------- ESTUDIANTES ---------- */
+function renderEst() {
+  $("estTit").textContent = "Estudiantes de " + S.seccion + " (" + S.est.length + ")";
+  const c = $("estLista"); c.textContent = "";
+  if (!S.est.length) { c.append(el("div", "vacio", "Aún no hay estudiantes.")); cargarEstSiHaceFalta(); return; }
+  S.est.forEach(e => { const f = el("div", "card"); f.append(el("b", "", e.nombre)); if (e.curso) f.append(el("div", "", e.curso)); c.append(f); });
+}
+async function cargarEstSiHaceFalta() {
+  if (S.est.length) return;
+  try {
+    const d = await api("lista", { seccion: S.seccion, fecha: S.fecha });
+    S.est = d.map(x => ({ id: x.id, nombre: x.nombre, curso: x.curso || "", estado: x.estado || "", hora: x.hora || "", reg: x.registradoPor || "" }));
+    if (S.vista === "est" && S.est.length) renderEst();
+  } catch (e) { /* se muestra vacío */ }
+}
+async function agregar(texto, campo) {
+  const m = $("addMsg"); m.textContent = "";
+  if (!texto.trim()) { m.textContent = "Escribe al menos un estudiante."; return; }
+  $("addUno").disabled = $("addVarios").disabled = true;
+  try {
+    const d = await api("agregarEstudiantes", { seccion: S.seccion, texto });
+    m.textContent = "Agregados: " + d.agregados + (d.omitidos ? ". Omitidos (repetidos o vacíos): " + d.omitidos : "") + ".";
+    campo.value = "";
+    const l = await api("lista", { seccion: S.seccion, fecha: S.fecha });
+    S.est = l.map(x => ({ id: x.id, nombre: x.nombre, curso: x.curso || "", estado: x.estado || "", hora: x.hora || "", reg: x.registradoPor || "" }));
+    renderEst();
+  } catch (e) { m.textContent = e.mensaje || "No se pudo agregar."; }
+  $("addUno").disabled = $("addVarios").disabled = false;
+}
+
+/* ---------- RESUMEN ---------- */
+function tabla(cols, filas, clase) {
+  const t = el("table"), h = el("tr");
+  cols.forEach(c => h.append(el("th", "", c))); t.append(h);
+  filas.forEach(f => { const r = el("tr", clase ? clase(f) : ""); f.forEach(v => r.append(el("td", "", v))); t.append(r); });
+  return t;
+}
+async function cargarRes() {
+  $("resTit").textContent = "Resumen de " + S.seccion;
+  $("resHist").hidden = $("resDia").hidden = true;
+  const re = $("resEstado"); re.hidden = false; re.textContent = "Cargando…";
+  try {
+    const h = await api("historial", { seccion: S.seccion });
+    const min = h.minimo || S.minimo;
+    const hc = $("resHist"); hc.textContent = "";
+    hc.append(el("b", "", "Asistencia acumulada (" + h.dias + " días con registro). En rojo: menos de " + min + "%."));
+    hc.append(tabla(["Estudiante", "P", "T", "L", "F", "%"],
+      h.estudiantes.map(e => [e.nombre, e.P, e.T, e.L, e.F, e.pct == null ? "–" : e.pct + "%"]),
+      f => { const p = parseFloat(f[5]); return !isNaN(p) && p < min ? "bajo" : ""; }));
+    hc.hidden = false;
+    if (S.rol === "DIRECTOR") {
+      const d = await api("resumenDia", { fecha: S.fecha });
+      const dc = $("resDia"); dc.textContent = "";
+      dc.append(el("b", "", "Toda la banda el " + S.fecha));
+      dc.append(tabla(["Sección", "Total", "P", "T", "L", "F", "Sin"], d.map(s => [s.seccion, s.total, s.P, s.T, s.L, s.F, s.sinMarcar])));
+      dc.hidden = false;
+    }
+    re.hidden = true;
+  } catch (e) { re.textContent = e.mensaje || "No se pudo cargar el resumen."; }
+}
+
+/* ---------- Ícono y manifest en línea ---------- */
+function iconos() {
+  try {
+    const c = document.createElement("canvas"); c.width = c.height = 180;
+    const g = c.getContext("2d");
+    g.fillStyle = "#8f6310"; g.fillRect(0, 0, 180, 180);
+    g.fillStyle = "#fff"; g.font = "bold 110px system-ui,sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("♪", 90, 98);
+    const png = c.toDataURL("image/png");
+    $("icono").href = png;
+    const man = { name: "Asistencia de la banda", short_name: "Asistencia", display: "standalone", lang: "es",
+      start_url: location.href.split("#")[0], background_color: "#f1f3f6", theme_color: "#8f6310",
+      icons: [{ src: png, sizes: "180x180", type: "image/png" }] };
+    $("manifiesto").href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(man));
+  } catch (e) {}
+}
+
+/* ---------- Eventos ---------- */
+$("entrar").onclick = entrar;
+$("pin").addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
+$("salir").onclick = () => salir("");
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => ver(b.dataset.v));
+$("sec").onchange = e => { S.seccion = e.target.value; ver(S.vista); };
+$("fecha").onchange = e => { if (e.target.value) { S.fecha = e.target.value; ver(S.vista); } };
+$("q").oninput = e => { S.q = e.target.value; render(); };
+$("fPend").onclick = () => { S.filtro = "pend"; $("fPend").classList.add("on"); $("fTodos").classList.remove("on"); render(); };
+$("fTodos").onclick = () => { S.filtro = "todos"; $("fTodos").classList.add("on"); $("fPend").classList.remove("on"); render(); };
+$("act").onclick = () => cargarLista(!!S.est.length);
+$("reint").onclick = () => cargarLista();
+$("btnFalta").onclick = faltaRestantes;
+$("menu").onclick = e => { if (e.target === $("menu")) $("menu").hidden = true; };
+$("addUno").onclick = () => agregar($("uno").value, $("uno"));
+$("addVarios").onclick = () => agregar($("varios").value, $("varios"));
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.token && S.vista === "lista" && !pend && S.seccion) cargarLista(true); });
+window.addEventListener("offline", () => { $("off").hidden = false; });
+window.addEventListener("online", () => { $("off").hidden = true; if (S.token && S.vista === "lista" && !pend) cargarLista(true); });
+
+/* ---------- Inicio ---------- */
+(async function () {
+  iconos();
+  $("off").hidden = navigator.onLine;
+  const t = store.get();
+  if (!t) { mostrarLogin(""); return; }
+  S.token = t;
+  try { iniciar(await api("sesion", {})); }
+  catch (e) { if (S.token) { mostrarLogin(e.mensaje || ""); } }
+})();
+</script>
+</body>
+</html>
